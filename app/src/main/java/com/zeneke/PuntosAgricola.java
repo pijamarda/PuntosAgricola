@@ -26,7 +26,9 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
-import com.google.android.gms.ads.*;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.MobileAds;
 
 
 public class PuntosAgricola extends AppCompatActivity 
@@ -62,10 +64,16 @@ public class PuntosAgricola extends AppCompatActivity
     public static PuntosAgricolaScore ranking;
     /** Called when the activity is first created. */
     @Override
-    public void onCreate(Bundle savedInstanceState) 
+    public void onCreate(Bundle savedInstanceState)
     {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.main);
+
+        // Initialize Mobile Ads SDK
+        MobileAds.initialize(this, initializationStatus -> {
+            // Initialization complete
+        });
+
         actualizarPuntos();
         //inicializarFichero();
         ranking = new PuntosAgricolaScore();
@@ -1094,9 +1102,8 @@ public class PuntosAgricola extends AppCompatActivity
         // Look up the AdView as a resource and load a request.
         AdView adView = (AdView)this.findViewById(R.id.adView);
         AdRequest adRequest = new AdRequest.Builder()
-                .addTestDevice(AdRequest.DEVICE_ID_EMULATOR)
-                //.addTestDevice(TEST_DEVICE_ID)
-                //cara crater
+                // Test devices are now configured in AdMob console
+                // or use setRequestConfiguration() for testing
                 .build();
         adView.loadAd(adRequest);
 
