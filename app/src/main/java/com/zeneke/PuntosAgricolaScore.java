@@ -57,30 +57,40 @@ public class PuntosAgricolaScore {
 	public void addScore(String nombre,int pcampos,int ppastos,int pcereales,int phortalizas,int povejas, int pjabalis, int pvacas,
 			int plibres, int pestablos, int phabitaciones, int ppersonas, int pcartas, int pmendigos, int puntos)
 	{
+		// Check if we've reached the maximum number of scores
+		if (numScores >= MAXSCORES) {
+			return; // Can't add more scores
+		}
+
 		int posicion=0;
 		boolean encontrado=false;
-		
+
+		// Find the correct position to insert (sorted by points, highest first)
 		while (posicion<numScores && !encontrado)
 		{
 			if (scores[posicion].puntos<puntos)
 			{
-				numScores++;
-				int nuevaPos=0;
+				// Shift all elements from posicion onwards one position to the right
 				for (int i=numScores;i>posicion;i--)
-					{scores[i]=scores[i-1];nuevaPos=i-1;}
-				scores[nuevaPos]=new PuntuacionesAgricola(nombre,pcampos,ppastos,pcereales,phortalizas,povejas, pjabalis, pvacas,
+				{
+					scores[i]=scores[i-1];
+				}
+				// Insert the new score at the found position
+				scores[posicion]=new PuntuacionesAgricola(nombre,pcampos,ppastos,pcereales,phortalizas,povejas, pjabalis, pvacas,
 						plibres, pestablos, phabitaciones, ppersonas, pcartas, pmendigos, puntos);
+				numScores++;
 				encontrado=true;
 			}
 			posicion++;
 		}
-		
+
+		// If not found a position (score is lowest), add at the end
 		if (!encontrado)
 		{
 			scores[posicion]= new PuntuacionesAgricola(nombre,pcampos,ppastos,pcereales,phortalizas,povejas, pjabalis, pvacas,
 					plibres, pestablos, phabitaciones, ppersonas, pcartas, pmendigos, puntos);
 			numScores++;
-		}			
+		}
 	}
 	public void mostrarPorConsola()
 	{
@@ -98,6 +108,32 @@ public class PuntosAgricolaScore {
 		for (int i=0;i<numScores;i++)
 		{
 			c+=scores[i].nombre;
+			c+="\n";
+			c+=scores[i].pcampos;
+			c+="\n";
+			c+=scores[i].ppastos;
+			c+="\n";
+			c+=scores[i].pcereales;
+			c+="\n";
+			c+=scores[i].phortalizas;
+			c+="\n";
+			c+=scores[i].povejas;
+			c+="\n";
+			c+=scores[i].pjabalis;
+			c+="\n";
+			c+=scores[i].pvacas;
+			c+="\n";
+			c+=scores[i].plibres;
+			c+="\n";
+			c+=scores[i].pestablos;
+			c+="\n";
+			c+=scores[i].phabitaciones;
+			c+="\n";
+			c+=scores[i].ppersonas;
+			c+="\n";
+			c+=scores[i].pcartas;
+			c+="\n";
+			c+=scores[i].pmendigos;
 			c+="\n";
 			c+=scores[i].puntos;
 			c+="\n";

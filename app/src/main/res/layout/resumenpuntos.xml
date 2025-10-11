@@ -1,66 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<ScrollView
   xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent"
+  android:background="#212121">
+<LinearLayout
   android:layout_width="match_parent"
   android:layout_height="wrap_content"
   android:id="@+id/resumenpuntos"
-  android:orientation="vertical">
+  android:orientation="vertical"
+  android:padding="8dp"
+  android:background="#212121">
       <LinearLayout 
 		xmlns:android="http://schemas.android.com/apk/res/android"
 	    android:layout_width="match_parent"
 	    android:orientation="horizontal"
 	    android:layout_height="wrap_content">
-	    <TextView 
+	    <TextView
 	    	android:text="@string/resumen_nombre"
 	    	android:layout_width="@dimen/anchura_resumen_titulo"
 	    	android:layout_height="wrap_content"
 	    	android:textSize="@dimen/size_texto_principal"
-	    	android:textColor="#FFFFFFFF">
+	    	android:textColor="#4CAF50"
+	    	android:background="#2D2D2D"
+	    	android:padding="4dp">
 	    </TextView>
-	    <TextView 
+	    <TextView
 	    	android:text="@string/resumen_nombre_vacio"
-	    	android:id="@+id/nombre1" 
-	    	android:layout_width="@dimen/anchura_resumen_nombre" 
+	    	android:id="@+id/nombre1"
+	    	android:layout_width="@dimen/anchura_resumen_nombre"
 	    	android:layout_height="wrap_content"
 	    	android:textSize="@dimen/size_texto_nombres"
-	    	android:textColor="#FFFFFFFF"
-	    	android:gravity="@integer/posicion_numeros">
+	    	android:textColor="#E0E0E0"
+	    	android:background="#2D2D2D"
+	    	android:gravity="@integer/posicion_numeros"
+	    	android:padding="4dp">
 	    </TextView>
-	    <TextView 
-	    	android:text="@string/resumen_nombre_vacio" 
-	    	android:id="@+id/nombre2" 
-	    	android:layout_width="@dimen/anchura_resumen_nombre" 
+	    <TextView
+	    	android:text="@string/resumen_nombre_vacio"
+	    	android:id="@+id/nombre2"
+	    	android:layout_width="@dimen/anchura_resumen_nombre"
 	    	android:layout_height="wrap_content"
 	    	android:textSize="@dimen/size_texto_nombres"
-	    	android:textColor="#FFFFFFFF"
-	    	android:gravity="@integer/posicion_numeros">
+	    	android:textColor="#E0E0E0"
+	    	android:background="#212121"
+	    	android:gravity="@integer/posicion_numeros"
+	    	android:padding="4dp">
 	    </TextView>
-	    <TextView 
-	    	android:text="@string/resumen_nombre_vacio" 
-	    	android:id="@+id/nombre3" 
-	    	android:layout_width="@dimen/anchura_resumen_nombre" 
+	    <TextView
+	    	android:text="@string/resumen_nombre_vacio"
+	    	android:id="@+id/nombre3"
+	    	android:layout_width="@dimen/anchura_resumen_nombre"
 	    	android:layout_height="wrap_content"
 	    	android:textSize="@dimen/size_texto_nombres"
-	    	android:textColor="#FFFFFFFF"
-	    	android:gravity="@integer/posicion_numeros">
+	    	android:textColor="#E0E0E0"
+	    	android:background="#2D2D2D"
+	    	android:gravity="@integer/posicion_numeros"
+	    	android:padding="4dp">
 	    </TextView>
-	    <TextView 
-	    	android:text="@string/resumen_nombre_vacio" 
-	    	android:id="@+id/nombre4" 
-	    	android:layout_width="@dimen/anchura_resumen_nombre" 
+	    <TextView
+	    	android:text="@string/resumen_nombre_vacio"
+	    	android:id="@+id/nombre4"
+	    	android:layout_width="@dimen/anchura_resumen_nombre"
 	    	android:layout_height="wrap_content"
 	    	android:textSize="@dimen/size_texto_nombres"
-	    	android:textColor="#FFFFFFFF"
-	    	android:gravity="@integer/posicion_numeros">
+	    	android:textColor="#E0E0E0"
+	    	android:background="#212121"
+	    	android:gravity="@integer/posicion_numeros"
+	    	android:padding="4dp">
 	    </TextView>
-	    <TextView 
-	    	android:text="@string/resumen_nombre_vacio" 
-	    	android:id="@+id/nombre5" 
-	    	android:layout_width="@dimen/anchura_resumen_nombre" 
+	    <TextView
+	    	android:text="@string/resumen_nombre_vacio"
+	    	android:id="@+id/nombre5"
+	    	android:layout_width="@dimen/anchura_resumen_nombre"
 	    	android:layout_height="wrap_content"
 	    	android:textSize="@dimen/size_texto_nombres"
-	    	android:textColor="#FFFFFFFF"
-	    	android:gravity="@integer/posicion_numeros">
+	    	android:textColor="#E0E0E0"
+	    	android:background="#2D2D2D"
+	    	android:gravity="@integer/posicion_numeros"
+	    	android:padding="4dp">
 	    </TextView>
 	    	    	    
 	 </LinearLayout>
@@ -891,6 +909,7 @@
 	    	android:gravity="@integer/posicion_numeros">
 	    </TextView>
 	 </LinearLayout>
-	 
-	 
+
+
 </LinearLayout>
+</ScrollView>

@@ -1161,34 +1161,45 @@ public class PuntosAgricola extends AppCompatActivity
     {
     	
     	
-		try 
+		try
 		{
-			InputStream instream = openFileInput(ARCHIVO_RANKING);			
+			InputStream instream = openFileInput(ARCHIVO_RANKING);
 			InputStreamReader inputreader = new InputStreamReader(instream);
 			BufferedReader buffreader = new BufferedReader(inputreader);
 			String linea;
-			boolean esNombre=true;
+
 			while ((linea=buffreader.readLine())!=null)
 			{
-				String nombre="";
-				int puntos;
-				
-				if (esNombre)
-					{nombre = linea; esNombre=false;}
-				else 
-				{
-					puntos=Integer.parseInt(linea); 
-					ranking.addScore(nombre,pcampos,ppastos,pcereales,phortalizas,povejas, pjabalis, pvacas,
-						plibres, pestablos, phabitaciones, ppersonas, pcartas, pmendigos, puntos);
-					esNombre=true;}
+				// Read all score data in order
+				String nombre = linea;
+				int campos = Integer.parseInt(buffreader.readLine());
+				int pastos = Integer.parseInt(buffreader.readLine());
+				int cereales = Integer.parseInt(buffreader.readLine());
+				int hortalizas = Integer.parseInt(buffreader.readLine());
+				int ovejas = Integer.parseInt(buffreader.readLine());
+				int jabalis = Integer.parseInt(buffreader.readLine());
+				int vacas = Integer.parseInt(buffreader.readLine());
+				int libres = Integer.parseInt(buffreader.readLine());
+				int establos = Integer.parseInt(buffreader.readLine());
+				int habitaciones = Integer.parseInt(buffreader.readLine());
+				int personas = Integer.parseInt(buffreader.readLine());
+				int cartas = Integer.parseInt(buffreader.readLine());
+				int mendigos = Integer.parseInt(buffreader.readLine());
+				int puntos = Integer.parseInt(buffreader.readLine());
+
+				ranking.addScore(nombre, campos, pastos, cereales, hortalizas, ovejas, jabalis, vacas,
+						libres, establos, habitaciones, personas, cartas, mendigos, puntos);
 			}
-				
+
 			instream.close();
 		} catch (FileNotFoundException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			// File doesn't exist yet - this is normal for first run
+			// No need to print stack trace
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (NumberFormatException e) {
+			// Corrupted file - reset
 			e.printStackTrace();
 		}
     	
@@ -1204,13 +1215,15 @@ public class PuntosAgricola extends AppCompatActivity
     	final EditText input = new EditText(this);
     	alert.setView(input);
     	
-    	alert.setPositiveButton("Ok", new DialogInterface.OnClickListener() {			
+    	alert.setPositiveButton("Ok", new DialogInterface.OnClickListener() {
 			@Override
 			public void onClick(DialogInterface dialog, int wichButton) {
 				// TODO Auto-generated method stub
 				String value = input.getText().toString();
 				ranking.addScore(value,pcampos,ppastos,pcereales,phortalizas,povejas, pjabalis, pvacas,
 						plibres, pestablos, phabitaciones, ppersonas, pcartas, pmendigos, puntos);
+				// Save immediately after adding score
+				guardarFichero();
 			}
 		});
     	
