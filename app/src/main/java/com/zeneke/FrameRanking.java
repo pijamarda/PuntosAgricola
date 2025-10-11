@@ -40,12 +40,18 @@ public class FrameRanking extends AppCompatActivity {
        TextView debug = new TextView(this);
        debug.setText("Total scores: " + r.numScores);
        debug.setTextColor(Color.YELLOW);
-       layout.addView(debug);       
+       layout.addView(debug);
        for (int i=0;i<r.numScores;i++)
        {
+    	   // Debug: Show we're in the loop
+    	   TextView debugLoop = new TextView(this);
+    	   debugLoop.setText("Score " + i + ": " + r.getNombre(i) + " - " + r.getPuntos(i));
+    	   debugLoop.setTextColor(Color.CYAN);
+    	   layout.addView(debugLoop);
+
     	   LinearLayout ll = new LinearLayout(this);
     	   ll.setOrientation(LinearLayout.HORIZONTAL);
-    	   
+
     	   TextView t1 = new TextView(this);
     	   t1.setWidth(150);
     	   t1.setTextColor(Color.WHITE);
