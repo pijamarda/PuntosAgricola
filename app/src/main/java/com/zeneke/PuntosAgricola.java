@@ -67,8 +67,8 @@ public class PuntosAgricola extends AppCompatActivity
         setContentView(R.layout.main);
 
         actualizarPuntos();
-        //inicializarFichero();
         ranking = new PuntosAgricolaScore();
+        inicializarFichero();
         final Button botonCalcularCartas = (Button)findViewById(R.id.botonCalcularCartas);
         final Button bovejas0 = (Button)findViewById(R.id.bovejas0);
         final Button bovejas13 = (Button)findViewById(R.id.bovejas13);
@@ -1167,11 +1167,12 @@ public class PuntosAgricola extends AppCompatActivity
 			InputStreamReader inputreader = new InputStreamReader(instream);
 			BufferedReader buffreader = new BufferedReader(inputreader);
 			String linea;
+			boolean esNombre=true;
 			while ((linea=buffreader.readLine())!=null)
 			{
 				String nombre="";
 				int puntos;
-				boolean esNombre=true;
+				
 				if (esNombre)
 					{nombre = linea; esNombre=false;}
 				else 
