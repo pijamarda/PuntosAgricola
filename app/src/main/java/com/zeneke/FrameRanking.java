@@ -34,7 +34,13 @@ public class FrameRanking extends AppCompatActivity {
        t.setTextColor(Color.BLACK);
        t.setTextSize(TypedValue.COMPLEX_UNIT_SP,18);
        layout.addView(t);
-       PuntosAgricolaScore r = PuntosAgricola.ranking;       
+       PuntosAgricolaScore r = PuntosAgricola.ranking;
+
+       // Debug: Show how many scores we have
+       TextView debug = new TextView(this);
+       debug.setText("Total scores: " + r.numScores);
+       debug.setTextColor(Color.YELLOW);
+       layout.addView(debug);       
        for (int i=0;i<r.numScores;i++)
        {
     	   LinearLayout ll = new LinearLayout(this);
