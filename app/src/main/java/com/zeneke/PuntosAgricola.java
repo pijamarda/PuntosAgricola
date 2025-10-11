@@ -26,9 +26,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.MobileAds;
 
 
 public class PuntosAgricola extends AppCompatActivity 
@@ -68,11 +65,6 @@ public class PuntosAgricola extends AppCompatActivity
     {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.main);
-
-        // Initialize Mobile Ads SDK
-        MobileAds.initialize(this, initializationStatus -> {
-            // Initialization complete
-        });
 
         actualizarPuntos();
         //inicializarFichero();
@@ -1095,17 +1087,9 @@ public class PuntosAgricola extends AppCompatActivity
 	    	@Override
 	    	public void onClick(View arg0)
 	    	{
-	    		finish();    		
+	    		finish();
 	    	}
 	    });
-
-        // Look up the AdView as a resource and load a request.
-        AdView adView = (AdView)this.findViewById(R.id.adView);
-        AdRequest adRequest = new AdRequest.Builder()
-                // Test devices are now configured in AdMob console
-                // or use setRequestConfiguration() for testing
-                .build();
-        adView.loadAd(adRequest);
 
     }
     @Override
