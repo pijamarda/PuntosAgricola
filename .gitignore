@@ -15,6 +15,9 @@ gen/
 out/
 release/
 
+# Working screenshots. The Google Play images are in store/
+/screenshots/
+
 # Gradle files
 .gradle/
 build/
@@ -40,6 +43,8 @@ captures/
 # Keystore files
 *.jks
 *.keystore
+*.asc
+keystore.properties
 
 # Google Services (e.g. APIs or Firebase)
 google-services.json

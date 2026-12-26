@@ -76,6 +76,14 @@ PuntosAgricola/
 
 ```
 
+## Release Files
+
+- `store/` - Google Play images and release notes, in Spanish (`es`) and English (`en`)
+- `release/` - APKs to upload. Not in Git
+- `screenshots/` - working screenshots. Not in Git
+
+The signing key and its password must never be added to the repository.
+
 ## Features
 
 - Calculate Agricola game scores across all categories:
@@ -158,5 +166,6 @@ Original application by zeneke (com.zeneke package).
 
 ## Version History
 
+- **0.8** - New look and icon, points for occupations and minor improvements, Android 16
 - **0.7** - Modernized for Android API 34 (Phase 1 migration)
 - **0.6** - Original legacy version (Android API 4)

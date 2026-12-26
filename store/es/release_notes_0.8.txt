@@ -1,0 +1,8 @@
+Versión renovada:
+- Nuevo diseño, más claro y fácil de usar, y nuevo icono.
+- Puntos de oficios y adquisiciones menores.
+- Botón para empezar una partida nueva.
+- La partida ya no se pierde al girar el teléfono.
+- Todos los botones se ven bien en pantallas pequeñas.
+- Preparada para Android 16.
+Tus puntuaciones guardadas se conservan.

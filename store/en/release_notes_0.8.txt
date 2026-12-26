@@ -1,0 +1,8 @@
+A refreshed version:
+- New look, clearer and easier to use, and a new icon.
+- Points for occupations and minor improvements.
+- A button to start a new game.
+- Your game is no longer lost when you rotate the phone.
+- All buttons now fit on small screens.
+- Ready for Android 16.
+Your saved scores are kept.
