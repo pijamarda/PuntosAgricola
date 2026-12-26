@@ -1,0 +1,40 @@
+package com.zeneke;
+
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+
+/** A number that is changed with a - and a + button, within limits. */
+final class Contador {
+
+	private final Button menos;
+	private final Button mas;
+	private final TextView texto;
+	private final int min;
+	private final int max;
+	private final Runnable alCambiar;
+	private int valor;
+
+	Contador(View raiz, int idMenos, int idTexto, int idMas, int min, int max, Runnable alCambiar) {
+		menos = raiz.findViewById(idMenos);
+		texto = raiz.findViewById(idTexto);
+		mas = raiz.findViewById(idMas);
+		this.min = min;
+		this.max = max;
+		this.alCambiar = alCambiar;
+		menos.setOnClickListener(v -> poner(valor - 1));
+		mas.setOnClickListener(v -> poner(valor + 1));
+	}
+
+	int valor() {
+		return valor;
+	}
+
+	void poner(int nuevo) {
+		valor = Math.max(min, Math.min(max, nuevo));
+		texto.setText(Fila.numero(valor));
+		menos.setEnabled(valor > min);
+		mas.setEnabled(valor < max);
+		alCambiar.run();
+	}
+}

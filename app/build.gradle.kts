@@ -4,12 +4,13 @@ plugins {
 
 android {
     namespace = "com.zeneke"
-    compileSdk = 34
+    compileSdk = 36
+    buildToolsVersion = "36.0.0"
 
     defaultConfig {
         applicationId = "com.zeneke"
         minSdk = 21  // Android 5.0 - reasonable baseline for modern apps
-        targetSdk = 34
+        targetSdk = 36
         versionCode = 7
         versionName = "0.7"
 

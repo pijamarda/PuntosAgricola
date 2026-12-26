@@ -1,268 +1,150 @@
 package com.zeneke;
 
-import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import android.view.View.OnClickListener;
-import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.SeekBar;
 import android.widget.TextView;
-import android.widget.SeekBar.OnSeekBarChangeListener;
 
+import androidx.appcompat.app.AppCompatActivity;
+
+/** Points of the cards. Leaving without accepting keeps the previous ones. */
 public class PuntosCartas extends AppCompatActivity
 {
-	boolean hogar;
-	boolean cocina;
-	boolean pozo;
-	boolean hornoPiedra;
-	boolean hornoAdobe;
-	boolean ebanisteria;
-	boolean alfareria;
-	boolean cesteria;
-	String maderas,adobes,juncos;
-	boolean pulsadoBoton;
+    private CheckBox hogar;
+    private CheckBox cocina;
+    private CheckBox pozo;
+    private CheckBox hornoPiedra;
+    private CheckBox hornoAdobe;
+    private CheckBox ebanisteria;
+    private CheckBox alfareria;
+    private CheckBox cesteria;
+    private SeekBar maderas;
+    private SeekBar adobes;
+    private SeekBar juncos;
+    private Fila filaExtra;
+    private Contador extra;
 
-    private SeekBar seekBarMadera;
-    private SeekBar seekBarAdobe;
-    private SeekBar seekBarJunco;
-    private TextView txtPuntosMadera;
-    private TextView txtPuntosAdobe;
-    private TextView txtPuntosJunco;
+    @Override
+    public void onCreate(Bundle savedInstanceState)
+    {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.puntoscartas);
+        SystemBars.apply(this);
 
-    private int numMadera = 0;
-    private int numAdobe = 0;
-    private int numJunco = 0;
+        // The check boxes and the sliders restore themselves when the screen is recreated
+        hogar = casilla(R.id.checkBoxHogar, "hogar");
+        cocina = casilla(R.id.checkBoxCocina, "cocina");
+        pozo = casilla(R.id.checkBoxPozo, "pozo");
+        hornoPiedra = casilla(R.id.checkBoxHornoPiedra, "hornoPiedra");
+        hornoAdobe = casilla(R.id.checkBoxHornoAdobe, "hornoAdobe");
+        ebanisteria = casilla(R.id.checkBoxEbanisteria, "ebanisteria");
+        alfareria = casilla(R.id.checkBoxAlfareria, "alfareria");
+        cesteria = casilla(R.id.checkBoxCesteria, "cesteria");
+        maderas = barra(R.id.seekBarMadera, "maderas");
+        adobes = barra(R.id.seekBarAdobe, "adobes");
+        juncos = barra(R.id.seekBarJunco, "juncos");
 
-	
-	@Override
-	public void onCreate(Bundle savedInstanceState)
-	{
-		super.onCreate(savedInstanceState);
-		setContentView(R.layout.puntoscartas);
-		pulsadoBoton=false;
-		final Button botonCartas = (Button)findViewById(R.id.botonCartas);
-		Intent sender = getIntent();		
-		hogar = sender.getExtras().getBoolean("hogar");
-		CheckBox checkBox = (CheckBox)findViewById(R.id.checkBoxHogar);
-		checkBox.setChecked(hogar);
-		cocina = sender.getExtras().getBoolean("cocina");
-		checkBox = (CheckBox)findViewById(R.id.checkBoxCocina);
-		checkBox.setChecked(cocina);
-		pozo = sender.getExtras().getBoolean("pozo");
-		checkBox = (CheckBox)findViewById(R.id.checkBoxPozo);
-		checkBox.setChecked(pozo);
-		hornoPiedra = sender.getExtras().getBoolean("hornoPiedra");
-		checkBox = (CheckBox)findViewById(R.id.checkBoxHornoPiedra);
-		checkBox.setChecked(hornoPiedra);
-		hornoAdobe = sender.getExtras().getBoolean("hornoAdobe");
-		checkBox = (CheckBox)findViewById(R.id.checkBoxHornoAdobe);
-		checkBox.setChecked(hornoAdobe);
-		ebanisteria = sender.getExtras().getBoolean("ebanisteria");
-		checkBox = (CheckBox)findViewById(R.id.checkBoxEbanisteria);
-		checkBox.setChecked(ebanisteria);
-		alfareria = sender.getExtras().getBoolean("alfareria");
-		checkBox = (CheckBox)findViewById(R.id.checkBoxAlfareria);
-		checkBox.setChecked(alfareria);
-		cesteria = sender.getExtras().getBoolean("cesteria");
-		checkBox = (CheckBox)findViewById(R.id.checkBoxCesteria);
-		checkBox.setChecked(cesteria);
-		maderas = sender.getExtras().getString("maderas");
-		adobes = sender.getExtras().getString("adobes");
-		juncos = sender.getExtras().getString("juncos");
+        // Occupations and minor improvements, can be negative
+        filaExtra = new Fila(findViewById(R.id.tarjetaExtra), R.layout.fila_contador, R.string.extra);
+        extra = filaExtra.contador(-99, 99, this::actualizarPuntos);
+        extra.poner(savedInstanceState != null ? savedInstanceState.getInt("extra") : getIntent().getIntExtra("extra", 0));
 
-        numMadera = Integer.parseInt(maderas);
-        numAdobe = Integer.parseInt(adobes);
-        numJunco = Integer.parseInt(juncos);
-		((TextView)findViewById(R.id.TxtPuntosMadera)).setText(maderas);
-    	((TextView)findViewById(R.id.TxtPuntosAdobe)).setText(adobes);
-    	((TextView)findViewById(R.id.TxtPuntosJunco)).setText(juncos);
+        findViewById(R.id.bcancelar).setOnClickListener(v -> finish());
+        findViewById(R.id.botonCartas).setOnClickListener(v -> aceptar());
+    }
 
-        seekBarMadera = (SeekBar) findViewById(R.id.seekBarMadera);
-        seekBarAdobe = (SeekBar) findViewById(R.id.seekBarAdobe);
-        seekBarJunco = (SeekBar) findViewById(R.id.seekBarJunco);
-        txtPuntosMadera = (TextView)findViewById(R.id.TxtPuntosMadera);
-        txtPuntosAdobe = (TextView)findViewById(R.id.TxtPuntosAdobe);
-        txtPuntosJunco = (TextView)findViewById(R.id.TxtPuntosJunco);
+    private CheckBox casilla(int id, String clave)
+    {
+        CheckBox casilla = findViewById(id);
+        casilla.setChecked(getIntent().getBooleanExtra(clave, false));
+        casilla.setOnCheckedChangeListener((c, marcada) -> actualizarPuntos());
+        return casilla;
+    }
 
-        seekBarMadera.setOnSeekBarChangeListener(
-                new OnSeekBarChangeListener()
-                {
-                    int progress = 0;
-                    @Override
-                    public void onProgressChanged(SeekBar seekBar,
-                                                  int progresValue, boolean fromUser) {
-                        progress = progresValue;
-                        txtPuntosMadera.setText(" "+progress+" m");
-                        numMadera = progresValue;
-                    }
-                    @Override
-                    public void onStartTrackingTouch(SeekBar seekBar) {
-                        // if you want to do anything at the start of touching the seekbar
-                    }
-                    @Override
-                    public void onStopTrackingTouch(SeekBar seekBar) {
-                    }
-                });
+    private SeekBar barra(int id, String clave)
+    {
+        SeekBar barra = findViewById(id);
+        String valor = getIntent().getStringExtra(clave);
+        barra.setProgress(valor == null ? 0 : Integer.parseInt(valor));
+        barra.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener()
+        {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progreso, boolean fromUser)
+            {
+                actualizarPuntos();
+            }
 
-        seekBarAdobe.setOnSeekBarChangeListener(
-                new OnSeekBarChangeListener()
-                {
-                    int progress = 0;
-                    @Override
-                    public void onProgressChanged(SeekBar seekBar,
-                                                  int progresValue, boolean fromUser) {
-                        progress = progresValue;
-                        txtPuntosAdobe.setText(" "+progress+" a");
-                        numAdobe = progresValue;
-                    }
-                    @Override
-                    public void onStartTrackingTouch(SeekBar seekBar) {
-                        // if you want to do anything at the start of touching the seekbar
-                    }
-                    @Override
-                    public void onStopTrackingTouch(SeekBar seekBar) {
-                    }
-                });
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {}
 
-        seekBarJunco.setOnSeekBarChangeListener(
-                new OnSeekBarChangeListener()
-                {
-                    int progress = 0;
-                    @Override
-                    public void onProgressChanged(SeekBar seekBar,
-                                                  int progresValue, boolean fromUser) {
-                        progress = progresValue;
-                        txtPuntosJunco.setText(" "+progress+" j");
-                        numJunco = progresValue;
-                    }
-                    @Override
-                    public void onStartTrackingTouch(SeekBar seekBar) {
-                        // if you want to do anything at the start of touching the seekbar
-                    }
-                    @Override
-                    public void onStopTrackingTouch(SeekBar seekBar) {
-                    }
-                });
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {}
+        });
+        return barra;
+    }
 
+    private int mostrar(CheckBox casilla, int nombre, int puntos)
+    {
+        int ganados = casilla.isChecked() ? puntos : 0;
+        Fila.mostrarPuntos(casilla, getString(nombre), ganados);
+        return ganados;
+    }
 
+    /** A workshop: 2 points, and up to 3 more for the materials left. */
+    private int mostrarTaller(CheckBox casilla, int nombre, SeekBar barra, int texto, int material, int para1, int para2, int para3)
+    {
+        int cantidad = barra.getProgress();
+        // The last step of the slider also stands for any larger amount
+        String numero = cantidad + (cantidad == barra.getMax() ? "+" : "");
+        ((TextView)findViewById(texto)).setText(getString(R.string.cantidad, getString(material), numero));
+        int bonus = cantidad >= para3 ? 3 : cantidad >= para2 ? 2 : cantidad >= para1 ? 1 : 0;
+        return mostrar(casilla, nombre, 2+bonus);
+    }
 
+    private int actualizarPuntos()
+    {
+        // The views report their changes while the screen is still being built
+        if (extra == null)
+            return 0;
+        int puntos = mostrar(hogar, R.string.hogar, 1)
+                +mostrar(cocina, R.string.cocina, 1)
+                +mostrar(pozo, R.string.pozo, 4)
+                +mostrar(hornoAdobe, R.string.hornoAdobe, 2)
+                +mostrar(hornoPiedra, R.string.hornoPiedra, 3)
+                +mostrarTaller(ebanisteria, R.string.ebanisteria, maderas, R.id.TxtPuntosMadera, R.string.madera, 3, 5, 7)
+                +mostrarTaller(alfareria, R.string.alfareria, adobes, R.id.TxtPuntosAdobe, R.string.adobe, 3, 5, 7)
+                +mostrarTaller(cesteria, R.string.cesteria, juncos, R.id.TxtPuntosJunco, R.string.juncos, 2, 4, 5)
+                +extra.valor();
+        filaExtra.mostrarPuntos(extra.valor());
+        ((TextView)findViewById(R.id.tcartas)).setText(Fila.numero(puntos));
+        return puntos;
+    }
 
-	    
-	    botonCartas.setOnClickListener(new OnClickListener() {
-	    	@Override
-	    	public void onClick(View arg0)
-	    	{
-	    		int puntos = 0;
-	    		CheckBox checkBox = (CheckBox) findViewById(R.id.checkBoxHogar);
-	            if (hogar=checkBox.isChecked()) 
-	            {
-	                puntos++;
-	                
-	            }
-	            checkBox = (CheckBox) findViewById(R.id.checkBoxCocina);
-	            if (cocina=checkBox.isChecked()) 
-	            {
-	                puntos++;
-	                
-	            }
-	            checkBox = (CheckBox) findViewById(R.id.checkBoxPozo);
-	            if (pozo=checkBox.isChecked()) 
-	            {
-	                puntos+=4;
-	                
-	            }
-	            checkBox = (CheckBox) findViewById(R.id.checkBoxHornoAdobe);
-	            if (hornoAdobe=checkBox.isChecked()) 
-	            {
-	                puntos+=2;
-	            }
-	            checkBox = (CheckBox) findViewById(R.id.checkBoxHornoPiedra);
-	            if (hornoPiedra=checkBox.isChecked()) 
-	            {
-	                puntos+=3;
-	            }
-	            checkBox = (CheckBox) findViewById(R.id.checkBoxEbanisteria);
-	            if (ebanisteria=checkBox.isChecked()) 
-	            {
-	            	if (numMadera != 0)
-	            	{
-		            	if (numMadera >= 7)
-		            		puntos += 3;
-		            	else if (numMadera>=5)
-		            		puntos += 2;
-		            	else if (numMadera>=3)
-		            		puntos += 1;
-	            	}
-	            	puntos += 2;
-	            }
-	            checkBox = (CheckBox) findViewById(R.id.checkBoxAlfareria);
-	            if (alfareria=checkBox.isChecked()) 
-	            {
-	            	if (numAdobe != 0)
-	            	{
-		            	if (numAdobe >= 7)
-		            		puntos += 3;
-		            	else if (numAdobe>=5)
-		            		puntos += 2;
-		            	else if (numAdobe>=3)
-		            		puntos += 1;           	
-	            	}
-	            	puntos += 2;
-	            }
-	            checkBox = (CheckBox) findViewById(R.id.checkBoxCesteria);
-	            if (cesteria=checkBox.isChecked()) 
-	            {
-	            	if (numJunco != 0)
-	            	{
-		            	if (numJunco >= 5)
-		            		puntos += 3;
-		            	else if (numJunco>=4)
-		            		puntos += 2;
-		            	else if (numJunco>=2)
-		            		puntos += 1;           	
-	            	}
-	            	puntos += 2;
-	            }
-	    		
-	            maderas = Integer.toString(numMadera);
-	            adobes = Integer.toString(numAdobe);
-	            juncos = Integer.toString(numJunco);
-	            
-	    		Intent intent = new Intent();	    		
-	    		intent.putExtra("puntos", Integer.toString(puntos));
-	    		intent.putExtra("hogar",hogar);
-	    		intent.putExtra("cocina",cocina);
-	    		intent.putExtra("pozo",pozo);
-	    		intent.putExtra("hornoPiedra",hornoPiedra);
-	    		intent.putExtra("hornoAdobe",hornoAdobe);
-	    		intent.putExtra("ebanisteria",ebanisteria);
-	    		intent.putExtra("alfareria",alfareria);
-	    		intent.putExtra("cesteria",cesteria);
-	    		intent.putExtra("maderas",maderas);
-	    		intent.putExtra("adobes",adobes);
-	    		intent.putExtra("juncos",juncos);
-	    		setResult(RESULT_OK,intent);
-	    		pulsadoBoton=true;
-	    		finish();	    		
-	    	}
-	    });	
-	}
-	
-	@Override
-	public void onPause()
-	{
-		super.onPause();
-		if (!pulsadoBoton)
-			setResult(RESULT_CANCELED);
-	}
-	
-	@Override
-	public void onDestroy()
-	{
-		super.onDestroy();
-		if (!pulsadoBoton)
-			setResult(RESULT_CANCELED);
-	}
+    private void aceptar()
+    {
+        Intent intent = new Intent();
+        intent.putExtra("puntos", Integer.toString(actualizarPuntos()));
+        intent.putExtra("hogar", hogar.isChecked());
+        intent.putExtra("cocina", cocina.isChecked());
+        intent.putExtra("pozo", pozo.isChecked());
+        intent.putExtra("hornoPiedra", hornoPiedra.isChecked());
+        intent.putExtra("hornoAdobe", hornoAdobe.isChecked());
+        intent.putExtra("ebanisteria", ebanisteria.isChecked());
+        intent.putExtra("alfareria", alfareria.isChecked());
+        intent.putExtra("cesteria", cesteria.isChecked());
+        intent.putExtra("maderas", Integer.toString(maderas.getProgress()));
+        intent.putExtra("adobes", Integer.toString(adobes.getProgress()));
+        intent.putExtra("juncos", Integer.toString(juncos.getProgress()));
+        intent.putExtra("extra", extra.valor());
+        setResult(RESULT_OK, intent);
+        finish();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState)
+    {
+        super.onSaveInstanceState(outState);
+        outState.putInt("extra", extra.valor());
+    }
 }
