@@ -30,7 +30,7 @@ public class PuntosCartas extends AppCompatActivity
     private TextView txtPuntosMadera;
     private TextView txtPuntosAdobe;
     private TextView txtPuntosJunco;
-    private TextView txtPuntosExtra;
+    private Contador contadorExtra;
 
     private int numMadera = 0;
     private int numAdobe = 0;
@@ -70,13 +70,13 @@ public class PuntosCartas extends AppCompatActivity
 		cesteria = sender.getExtras().getBoolean("cesteria");
 		checkBox = (CheckBox)findViewById(R.id.checkBoxCesteria);
 		checkBox.setChecked(cesteria);
-		txtPuntosExtra = (TextView)findViewById(R.id.puntosExtra);
-		txtPuntosExtra.setText(Integer.toString(sender.getExtras().getInt("extra")));
-		findViewById(R.id.bextraMenos).setOnClickListener(v -> sumarExtra(-1));
-		findViewById(R.id.bextraMas).setOnClickListener(v -> sumarExtra(1));
-		maderas = sender.getExtras().getString("maderas");
-		adobes = sender.getExtras().getString("adobes");
-		juncos = sender.getExtras().getString("juncos");
+		// The check boxes and the sliders restore themselves when the screen is recreated
+		Bundle datosExtra = savedInstanceState != null ? savedInstanceState : sender.getExtras();
+		contadorExtra = new Contador(this, R.id.bextraMenos, R.id.puntosExtra, R.id.bextraMas, -99, 99, () -> {});
+		contadorExtra.poner(datosExtra.getInt("extra"));
+		maderas = sender.getExtras().getString("maderas", "0");
+		adobes = sender.getExtras().getString("adobes", "0");
+		juncos = sender.getExtras().getString("juncos", "0");
 
         numMadera = Integer.parseInt(maderas);
         numAdobe = Integer.parseInt(adobes);
@@ -156,6 +156,10 @@ public class PuntosCartas extends AppCompatActivity
 
 
 	    
+	    seekBarMadera.setProgress(numMadera);
+	    seekBarAdobe.setProgress(numAdobe);
+	    seekBarJunco.setProgress(numJunco);
+
 	    botonCartas.setOnClickListener(new OnClickListener() {
 	    	@Override
 	    	public void onClick(View arg0)
@@ -233,7 +237,7 @@ public class PuntosCartas extends AppCompatActivity
 	            }
 	    		
 	            // Occupations and minor improvements, can be negative
-	            int extra = leerExtra();
+	            int extra = contadorExtra.valor();
 	            puntos += extra;
 
 	            maderas = Integer.toString(numMadera);
@@ -261,14 +265,11 @@ public class PuntosCartas extends AppCompatActivity
 	    });	
 	}
 	
-	private int leerExtra()
+	@Override
+	protected void onSaveInstanceState(Bundle outState)
 	{
-		return Integer.parseInt(txtPuntosExtra.getText().toString());
-	}
-
-	private void sumarExtra(int cantidad)
-	{
-		txtPuntosExtra.setText(Integer.toString(leerExtra() + cantidad));
+		super.onSaveInstanceState(outState);
+		outState.putInt("extra", contadorExtra.valor());
 	}
 
 	@Override

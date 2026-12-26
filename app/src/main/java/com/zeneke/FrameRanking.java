@@ -39,7 +39,7 @@ public class FrameRanking extends AppCompatActivity {
        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
        t.setPadding(16, 16, 16, 16);
        layout.addView(t);
-       PuntosAgricolaScore r = PuntosAgricola.ranking;
+       PuntosAgricolaScore r = PuntosAgricola.obtenerRanking(this);
 
        for (int i=0;i<r.numScores;i++)
        {

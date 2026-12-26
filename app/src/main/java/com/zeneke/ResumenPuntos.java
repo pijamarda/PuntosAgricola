@@ -20,7 +20,7 @@ public class ResumenPuntos extends AppCompatActivity {
        SystemBars.apply(this);
        int MAX_CHAR_NOMBRE = 8;
        LinearLayout rp = (LinearLayout) findViewById(R.id.resumenpuntos);
-       PuntosAgricolaScore r = PuntosAgricola.ranking;
+       PuntosAgricolaScore r = PuntosAgricola.obtenerRanking(this);
 
        // Populate up to 5 player columns
        if (r.numScores > 0) {

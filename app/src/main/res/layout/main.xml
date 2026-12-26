@@ -192,6 +192,7 @@
 		    <LinearLayout 
 			xmlns:android="http://schemas.android.com/apk/res/android"
 		    android:layout_width="match_parent"
+		    android:weightSum="5"
 		    android:orientation="horizontal" 
 		    android:layout_height="wrap_content">   	
 			<TextView 
@@ -200,24 +201,15 @@
 		    	android:layout_width="@dimen/anchura_etiqueta" 
 		    	android:layout_height="wrap_content">
 		    </TextView>
-			<Button android:text="0" android:id="@+id/blibres0" style="@style/Opcion" android:enabled="false"></Button>
-			<Button android:text="1" android:id="@+id/blibres1" style="@style/Opcion"></Button>
-			<Button android:text="2" android:id="@+id/blibres2" style="@style/Opcion"></Button>
-			<Button android:text="3" android:id="@+id/blibres3" style="@style/Opcion"></Button>
-			<Button android:text="4" android:id="@+id/blibres4" style="@style/Opcion"></Button>
-		</LinearLayout>
-		<LinearLayout
-			android:layout_width="match_parent"
-			android:orientation="horizontal"
-			android:weightSum="5"
-			android:layout_height="wrap_content">
-			<Space
-				android:layout_width="@dimen/anchura_etiqueta"
-				android:layout_height="match_parent" />
-			<Button android:text="5" android:id="@+id/blibres5" style="@style/Opcion"></Button>
-			<Button android:text="6" android:id="@+id/blibres6" style="@style/Opcion"></Button>
-			<Button android:text="7" android:id="@+id/blibres7" style="@style/Opcion"></Button>
-			<Button android:text="8+" android:id="@+id/blibres8" style="@style/Opcion"></Button>		
+			<Button android:text="&#8722;" android:id="@+id/blibresMenos" style="@style/BotonFila"></Button>
+			<TextView
+				android:id="@+id/numLibres"
+				android:gravity="center"
+				android:textSize="18sp"
+				android:layout_width="0dp"
+				android:layout_weight="1"
+				android:layout_height="wrap_content" />
+			<Button android:text="+" android:id="@+id/blibresMas" style="@style/BotonFila"></Button>
 		</LinearLayout>
 		<LinearLayout 
 			xmlns:android="http://schemas.android.com/apk/res/android"
@@ -239,6 +231,7 @@
 		<LinearLayout 
 			xmlns:android="http://schemas.android.com/apk/res/android"
 		    android:layout_width="match_parent"
+		    android:weightSum="5"
 		    android:orientation="horizontal" 
 		    android:layout_height="wrap_content">   	
 			<TextView 
@@ -247,11 +240,15 @@
 		    	android:layout_width="@dimen/anchura_etiqueta" 
 		    	android:layout_height="wrap_content">
 		    </TextView>
-			<Button android:text="0" android:id="@+id/bmendigos0" style="@style/Opcion" android:enabled="false"></Button>
-			<Button android:text="1" android:id="@+id/bmendigos1" style="@style/Opcion"></Button>
-			<Button android:text="2" android:id="@+id/bmendigos2" style="@style/Opcion"></Button>
-			<Button android:text="3" android:id="@+id/bmendigos3" style="@style/Opcion"></Button>
-			<Button android:text="4" android:id="@+id/bmendigos4" style="@style/Opcion"></Button>				
+			<Button android:text="&#8722;" android:id="@+id/bmendigosMenos" style="@style/BotonFila"></Button>
+			<TextView
+				android:id="@+id/numMendigos"
+				android:gravity="center"
+				android:textSize="18sp"
+				android:layout_width="0dp"
+				android:layout_weight="1"
+				android:layout_height="wrap_content" />
+			<Button android:text="+" android:id="@+id/bmendigosMas" style="@style/BotonFila"></Button>
 		</LinearLayout>	
 		    
 		   	<LinearLayout 
@@ -280,10 +277,15 @@
 			<Space
 				android:layout_width="@dimen/anchura_etiqueta"
 				android:layout_height="match_parent" />
-			<Button android:text="2" android:id="@+id/bhabitaciones2" style="@style/Opcion" android:enabled="false"></Button>
-			<Button android:text="3" android:id="@+id/bhabitaciones3" style="@style/Opcion"></Button>
-			<Button android:text="4" android:id="@+id/bhabitaciones4" style="@style/Opcion"></Button>
-			<Button android:text="5" android:id="@+id/bhabitaciones5" style="@style/Opcion"></Button>
+			<Button android:text="&#8722;" android:id="@+id/bhabitacionesMenos" style="@style/BotonFila"></Button>
+			<TextView
+				android:id="@+id/numHabitaciones"
+				android:gravity="center"
+				android:textSize="18sp"
+				android:layout_width="0dp"
+				android:layout_weight="1"
+				android:layout_height="wrap_content" />
+			<Button android:text="+" android:id="@+id/bhabitacionesMas" style="@style/BotonFila"></Button>
 			
 	   	</LinearLayout>
 	   	<LinearLayout 

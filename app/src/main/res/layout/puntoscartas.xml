@@ -193,7 +193,6 @@
 	    <TextView
 	    	android:text="0"
 	    	android:id="@+id/puntosExtra"
-	    	android:freezesText="true"
 	    	android:gravity="center"
 	    	android:minWidth="40dp"
 	    	android:textSize="18sp"
