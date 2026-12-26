@@ -1,6 +1,6 @@
 package com.zeneke;
 
-import android.app.Activity;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -15,10 +15,10 @@ final class Contador {
 	private final Runnable alCambiar;
 	private int valor;
 
-	Contador(Activity activity, int idMenos, int idTexto, int idMas, int min, int max, Runnable alCambiar) {
-		menos = activity.findViewById(idMenos);
-		texto = activity.findViewById(idTexto);
-		mas = activity.findViewById(idMas);
+	Contador(View raiz, int idMenos, int idTexto, int idMas, int min, int max, Runnable alCambiar) {
+		menos = raiz.findViewById(idMenos);
+		texto = raiz.findViewById(idTexto);
+		mas = raiz.findViewById(idMas);
 		this.min = min;
 		this.max = max;
 		this.alCambiar = alCambiar;

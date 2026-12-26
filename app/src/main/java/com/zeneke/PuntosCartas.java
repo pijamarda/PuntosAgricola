@@ -72,7 +72,7 @@ public class PuntosCartas extends AppCompatActivity
 		checkBox.setChecked(cesteria);
 		// The check boxes and the sliders restore themselves when the screen is recreated
 		Bundle datosExtra = savedInstanceState != null ? savedInstanceState : sender.getExtras();
-		contadorExtra = new Contador(this, R.id.bextraMenos, R.id.puntosExtra, R.id.bextraMas, -99, 99, () -> {});
+		contadorExtra = new Contador(findViewById(android.R.id.content), R.id.bextraMenos, R.id.puntosExtra, R.id.bextraMas, -99, 99, () -> {});
 		contadorExtra.poner(datosExtra.getInt("extra"));
 		maderas = sender.getExtras().getString("maderas", "0");
 		adobes = sender.getExtras().getString("adobes", "0");

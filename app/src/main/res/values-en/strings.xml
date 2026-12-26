@@ -40,6 +40,16 @@
     <string name="cancelar">Cancel</string>
     <string name="tituloRanking">"Name                      Points"</string>
     <string name="salir">Exit</string>
+    <string name="guardar">Save</string>
+    <string name="nuevaPartida">New game</string>
+    <string name="nuevaPartidaPregunta">The game in progress will be cleared. Saved scores do not change.</string>
+    <string name="habitaciones">Rooms</string>
+    <string name="material">House material</string>
+    <string name="titulo_campos">Fields and pastures</string>
+    <string name="titulo_cosecha">Crops</string>
+    <string name="titulo_animales">Animals</string>
+    <string name="titulo_granja">Farmyard</string>
+    <string name="titulo_familia">Family</string>
     <string name="resumen_nombre">Name</string>
     <string name="resumen_nombre_vacio"> </string>
     <string name="resumen_numero_vacio">0</string>

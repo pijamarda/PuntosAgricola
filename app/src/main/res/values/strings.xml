@@ -40,6 +40,16 @@
     <string name="cancelar">Cancelar</string>
     <string name="tituloRanking">"Nombre                    Puntos"</string>
     <string name="salir">Salir</string>
+    <string name="guardar">Guardar</string>
+    <string name="nuevaPartida">Nueva partida</string>
+    <string name="nuevaPartidaPregunta">Se borrará la partida en curso. Las puntuaciones guardadas no cambian.</string>
+    <string name="habitaciones">Habitaciones</string>
+    <string name="material">Material de la casa</string>
+    <string name="titulo_campos">Campos y pastos</string>
+    <string name="titulo_cosecha">Cosecha</string>
+    <string name="titulo_animales">Animales</string>
+    <string name="titulo_granja">Granja</string>
+    <string name="titulo_familia">Familia</string>
     <string name="resumen_nombre">Nombre</string>
     <string name="resumen_nombre_vacio"> </string>
     <string name="resumen_numero_vacio">0</string>
