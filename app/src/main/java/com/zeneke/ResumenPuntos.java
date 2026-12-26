@@ -17,6 +17,7 @@ public class ResumenPuntos extends AppCompatActivity {
    public void onCreate(Bundle savedInstanceState) {
        super.onCreate(savedInstanceState);
        setContentView(R.layout.resumenpuntos);
+       SystemBars.apply(this);
        int MAX_CHAR_NOMBRE = 8;
        LinearLayout rp = (LinearLayout) findViewById(R.id.resumenpuntos);
        PuntosAgricolaScore r = PuntosAgricola.ranking;

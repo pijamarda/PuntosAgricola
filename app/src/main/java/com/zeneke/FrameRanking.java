@@ -30,6 +30,7 @@ public class FrameRanking extends AppCompatActivity {
    public void onCreate(Bundle savedInstanceState) {
        super.onCreate(savedInstanceState);
        setContentView(R.layout.frameranking);
+       SystemBars.apply(this);
        LinearLayout layout = (LinearLayout) findViewById(R.id.ranking);
        TextView t = new TextView(this);
        t.setText(R.string.tituloRanking);

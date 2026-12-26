@@ -65,6 +65,7 @@ public class PuntosAgricola extends AppCompatActivity
     {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.main);
+        SystemBars.apply(this);
 
         actualizarPuntos();
         ranking = new PuntosAgricolaScore();

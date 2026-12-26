@@ -41,6 +41,7 @@ public class PuntosCartas extends AppCompatActivity
 	{
 		super.onCreate(savedInstanceState);
 		setContentView(R.layout.puntoscartas);
+		SystemBars.apply(this);
 		pulsadoBoton=false;
 		final Button botonCartas = (Button)findViewById(R.id.botonCartas);
 		Intent sender = getIntent();		
