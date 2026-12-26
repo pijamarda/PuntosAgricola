@@ -6,4 +6,5 @@
     <dimen name="anchura_resumen_titulo">90dp</dimen>
     <dimen name="anchura_resumen_nombre">42dp</dimen>    
     <dimen name="anchura_resumen">42dp</dimen>
+    <dimen name="anchura_etiqueta">80dp</dimen>
 </resources>

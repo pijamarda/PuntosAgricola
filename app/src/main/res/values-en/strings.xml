@@ -35,6 +35,7 @@
     <string name="ebanisteria">Joinery</string>
     <string name="alfareria">Pottery</string>
     <string name="cesteria">Basketmaker</string>
+    <string name="puntosExtra">Occupations and minor improvements</string>
     <string name="nombre">Name?</string>
     <string name="cancelar">Cancel</string>
     <string name="tituloRanking">"Name                      Points"</string>

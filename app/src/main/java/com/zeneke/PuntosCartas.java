@@ -30,6 +30,7 @@ public class PuntosCartas extends AppCompatActivity
     private TextView txtPuntosMadera;
     private TextView txtPuntosAdobe;
     private TextView txtPuntosJunco;
+    private TextView txtPuntosExtra;
 
     private int numMadera = 0;
     private int numAdobe = 0;
@@ -69,6 +70,10 @@ public class PuntosCartas extends AppCompatActivity
 		cesteria = sender.getExtras().getBoolean("cesteria");
 		checkBox = (CheckBox)findViewById(R.id.checkBoxCesteria);
 		checkBox.setChecked(cesteria);
+		txtPuntosExtra = (TextView)findViewById(R.id.puntosExtra);
+		txtPuntosExtra.setText(Integer.toString(sender.getExtras().getInt("extra")));
+		findViewById(R.id.bextraMenos).setOnClickListener(v -> sumarExtra(-1));
+		findViewById(R.id.bextraMas).setOnClickListener(v -> sumarExtra(1));
 		maderas = sender.getExtras().getString("maderas");
 		adobes = sender.getExtras().getString("adobes");
 		juncos = sender.getExtras().getString("juncos");
@@ -227,6 +232,10 @@ public class PuntosCartas extends AppCompatActivity
 	            	puntos += 2;
 	            }
 	    		
+	            // Occupations and minor improvements, can be negative
+	            int extra = leerExtra();
+	            puntos += extra;
+
 	            maderas = Integer.toString(numMadera);
 	            adobes = Integer.toString(numAdobe);
 	            juncos = Integer.toString(numJunco);
@@ -244,6 +253,7 @@ public class PuntosCartas extends AppCompatActivity
 	    		intent.putExtra("maderas",maderas);
 	    		intent.putExtra("adobes",adobes);
 	    		intent.putExtra("juncos",juncos);
+	    		intent.putExtra("extra",extra);
 	    		setResult(RESULT_OK,intent);
 	    		pulsadoBoton=true;
 	    		finish();	    		
@@ -251,6 +261,16 @@ public class PuntosCartas extends AppCompatActivity
 	    });	
 	}
 	
+	private int leerExtra()
+	{
+		return Integer.parseInt(txtPuntosExtra.getText().toString());
+	}
+
+	private void sumarExtra(int cantidad)
+	{
+		txtPuntosExtra.setText(Integer.toString(leerExtra() + cantidad));
+	}
+
 	@Override
 	public void onPause()
 	{

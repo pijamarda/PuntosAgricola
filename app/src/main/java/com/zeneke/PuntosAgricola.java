@@ -33,6 +33,7 @@ public class PuntosAgricola extends AppCompatActivity
 	String maderas="0";
     String adobes="0";
     String juncos="0";
+    int extra=0;
     public static final String ARCHIVO_RANKING = "ranking";
     boolean hogar=false;
     boolean cocina=false;
@@ -133,7 +134,6 @@ public class PuntosAgricola extends AppCompatActivity
         final Button bestablos2 = (Button)findViewById(R.id.bestablos2);
         final Button bestablos3 = (Button)findViewById(R.id.bestablos3);
         final Button bestablos4 = (Button)findViewById(R.id.bestablos4);
-        final Button bestablos5 = (Button)findViewById(R.id.bestablos5);
         
         final Button branking = (Button)findViewById(R.id.branking);
         final Button bcerrar = (Button)findViewById(R.id.bcerrar);
@@ -989,7 +989,6 @@ public class PuntosAgricola extends AppCompatActivity
 	    		bestablos2.setEnabled(true);
 	    		bestablos3.setEnabled(true);
 	    		bestablos4.setEnabled(true);	
-	    		bestablos5.setEnabled(true);
 	    	}
 	    });
 	    bestablos1.setOnClickListener(new OnClickListener() {
@@ -1003,7 +1002,6 @@ public class PuntosAgricola extends AppCompatActivity
 	    		bestablos2.setEnabled(true);
 	    		bestablos3.setEnabled(true);
 	    		bestablos4.setEnabled(true);	
-	    		bestablos5.setEnabled(true);
 	    	}
 	    });
 	    bestablos2.setOnClickListener(new OnClickListener() {
@@ -1017,7 +1015,6 @@ public class PuntosAgricola extends AppCompatActivity
 	    		bestablos2.setEnabled(false);
 	    		bestablos3.setEnabled(true);
 	    		bestablos4.setEnabled(true);
-	    		bestablos5.setEnabled(true);
 	    	}
 	    });
 	    bestablos3.setOnClickListener(new OnClickListener() {
@@ -1031,7 +1028,6 @@ public class PuntosAgricola extends AppCompatActivity
 	    		bestablos2.setEnabled(true);
 	    		bestablos3.setEnabled(false);
 	    		bestablos4.setEnabled(true);
-	    		bestablos5.setEnabled(true);
 	    	}
 	    });
 	    bestablos4.setOnClickListener(new OnClickListener() {
@@ -1045,21 +1041,6 @@ public class PuntosAgricola extends AppCompatActivity
 	    		bestablos2.setEnabled(true);
 	    		bestablos3.setEnabled(true);
 	    		bestablos4.setEnabled(false);
-	    		bestablos5.setEnabled(true);
-	    	}
-	    });
-	    bestablos5.setOnClickListener(new OnClickListener() {
-	    	@Override
-	    	public void onClick(View arg0)
-	    	{
-	    		pestablos=5;
-	    		actualizarPuntos();
-	    		bestablos0.setEnabled(true);	    		
-	    		bestablos1.setEnabled(true);
-	    		bestablos2.setEnabled(true);
-	    		bestablos3.setEnabled(true);
-	    		bestablos4.setEnabled(true);
-	    		bestablos5.setEnabled(false);	    		
 	    	}
 	    });
 	    
@@ -1080,6 +1061,7 @@ public class PuntosAgricola extends AppCompatActivity
 	    		intent.putExtra("maderas", maderas);
 	    		intent.putExtra("adobes", adobes);
 	    		intent.putExtra("juncos", juncos);
+	    		intent.putExtra("extra", extra);
 	    		startActivityForResult(intent,result);
 	    	}
 	    });
@@ -1111,6 +1093,7 @@ public class PuntosAgricola extends AppCompatActivity
     	maderas = data.getExtras().getString("maderas");
     	adobes = data.getStringExtra("adobes");
     	juncos = data.getStringExtra("juncos");
+    	extra = data.getIntExtra("extra", 0);
     	maderas = data.getExtras().getString("maderas");
     	
     	String txtPuntos=data.getStringExtra("puntos");

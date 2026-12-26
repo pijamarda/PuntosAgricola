@@ -35,6 +35,7 @@
     <string name="ebanisteria">Ebanisteria</string>
     <string name="alfareria">Alfareria</string>
     <string name="cesteria">Cesteria</string>
+    <string name="puntosExtra">Oficios y adquisiciones menores</string>
     <string name="nombre">¿Nombre?</string>
     <string name="cancelar">Cancelar</string>
     <string name="tituloRanking">"Nombre                    Puntos"</string>
