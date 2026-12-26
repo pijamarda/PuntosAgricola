@@ -1,223 +1,146 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-	xmlns:android="http://schemas.android.com/apk/res/android"
-	android:layout_width="match_parent"
-	android:layout_height="match_parent">
 <LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:orientation="vertical"
-    android:layout_height="wrap_content">
-    <LinearLayout 
-		xmlns:android="http://schemas.android.com/apk/res/android"
-	    android:layout_width="match_parent"
-	    android:orientation="horizontal" 
-	    android:layout_height="wrap_content">   
-	
-		<TextView 
-	    	android:text="@string/madera"
-            android:id="@+id/TxtMadera"
-            android:layout_width="wrap_content"
-	    	android:layout_height="wrap_content">
-	    </TextView>
-        <SeekBar
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/seekBarMadera"
-                android:layout_weight="1"
-                android:progress="0"
-                android:max="7"/>
-        <TextView
-			android:id="@+id/TxtPuntosMadera"
-			android:numeric="integer"
-			android:layout_width="wrap_content"
-			android:layout_height="wrap_content"
-            android:hint="0"/>
-	</LinearLayout>
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
-    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
-                  android:orientation="horizontal" android:layout_height="wrap_content" android:id="@+id/linearLayout">
-        <TextView android:text="@string/adobe" android:id="@+id/TxtAdobe" android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"/>
-        <SeekBar
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/seekBarAdobe" android:layout_weight="1" android:progress="0" android:max="7"/>
-        <TextView android:id="@+id/TxtPuntosAdobe" android:numeric="integer" android:layout_width="wrap_content"
-                  android:layout_height="wrap_content" android:hint="0"/>
-    </LinearLayout>
-    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
-                  android:orientation="horizontal" android:layout_height="wrap_content" android:id="@+id/linearLayout2">
-        <TextView android:text="@string/juncos" android:id="@+id/TxtJunco" android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"/>
-        <SeekBar android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/seekBarJunco"
-                 android:layout_weight="1" android:progress="0" android:max="5"/>
-        <CheckedTextView android:id="@+id/TxtPuntosJunco" android:numeric="integer" android:layout_width="wrap_content"
-                  android:layout_height="wrap_content" android:hint="0"/>
-    </LinearLayout>
-    <LinearLayout
-		xmlns:android="http://schemas.android.com/apk/res/android"
-	    android:layout_width="match_parent"
-	    android:orientation="horizontal" 
-	    android:layout_height="wrap_content">
-	    
-	    <TextView 
-	    	android:text="@string/hogar" 
-	    	android:id="@+id/Txtmadera"
-	    	android:layout_width="wrap_content" 
-	    	android:layout_height="wrap_content">
-	    </TextView>
-	    <CheckBox	    	 
-	    	android:id="@+id/checkBoxHogar" 
-	    	android:layout_width="wrap_content" 
-	    	android:layout_height="wrap_content">
-	    </CheckBox>	
-	
-	    
-	    <TextView 
-	    	android:text="@string/cocina" 
-	    	android:id="@+id/Txtmadera"
-	    	android:layout_width="wrap_content" 
-	    	android:layout_height="wrap_content">
-	    </TextView>
-	    <CheckBox	    	 
-	    	android:id="@+id/checkBoxCocina" 
-	    	android:layout_width="wrap_content" 
-	    	android:layout_height="wrap_content">
-	    </CheckBox>	
-	
-	    
-	    <TextView 
-	    	android:text="@string/pozo" 
-	    	android:id="@+id/Txtmadera"
-	    	android:layout_width="wrap_content" 
-	    	android:layout_height="wrap_content">
-	    </TextView>
-	    <CheckBox	    	 
-	    	android:id="@+id/checkBoxPozo" 
-	    	android:layout_width="wrap_content" 
-	    	android:layout_height="wrap_content">
-	    </CheckBox>
-    </LinearLayout>
-   	<LinearLayout 
-		xmlns:android="http://schemas.android.com/apk/res/android"
-	    android:layout_width="match_parent"
-	    android:orientation="horizontal" 
-	    android:layout_height="wrap_content">
-	    
-	        
-	    <TextView 
-	    	android:text="@string/hornoPiedra" 
-	    	android:id="@+id/Txtmadera"
-	    	android:layout_width="wrap_content" 
-	    	android:layout_height="wrap_content">
-	    </TextView>
-	    <CheckBox	    	 
-	    	android:id="@+id/checkBoxHornoPiedra" 
-	    	android:layout_width="wrap_content" 
-	    	android:layout_height="wrap_content">
-	    </CheckBox>
-	    
-	    <TextView 
-	    	android:text="@string/hornoAdobe" 
-	    	android:id="@+id/Txtmadera"
-	    	android:layout_width="wrap_content" 
-	    	android:layout_height="wrap_content">
-	    </TextView>
-	    <CheckBox	    	 
-	    	android:id="@+id/checkBoxHornoAdobe" 
-	    	android:layout_width="wrap_content" 
-	    	android:layout_height="wrap_content">
-	    </CheckBox>		
-	</LinearLayout>
-	<LinearLayout 
-		xmlns:android="http://schemas.android.com/apk/res/android"
-	    android:layout_width="match_parent"
-	    android:orientation="horizontal" 
-	    android:layout_height="wrap_content">
-	    
-	    <TextView 
-	    	android:text="@string/ebanisteria" 
-	    	android:id="@+id/Txtmadera"
-	    	android:layout_width="wrap_content" 
-	    	android:layout_height="wrap_content">
-	    </TextView>
-	    <CheckBox	    	 
-	    	android:id="@+id/checkBoxEbanisteria" 
-	    	android:layout_width="wrap_content" 
-	    	android:layout_height="wrap_content">
-	    </CheckBox>	
+    <LinearLayout style="@style/Cabecera">
 
-	    
-	    <TextView 
-	    	android:text="@string/alfareria" 
-	    	android:id="@+id/Txtmadera"
-	    	android:layout_width="wrap_content" 
-	    	android:layout_height="wrap_content">
-	    </TextView>
-	    <CheckBox	    	 
-	    	android:id="@+id/checkBoxAlfareria" 
-	    	android:layout_width="wrap_content" 
-	    	android:layout_height="wrap_content">
-	    </CheckBox>	
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-	    
-	    <TextView 
-	    	android:text="@string/cesteria" 
-	    	android:id="@+id/Txtmadera"
-	    	android:layout_width="wrap_content" 
-	    	android:layout_height="wrap_content">
-	    </TextView>
-	    <CheckBox	    	 
-	    	android:id="@+id/checkBoxCesteria" 
-	    	android:layout_width="wrap_content" 
-	    	android:layout_height="wrap_content">
-	    </CheckBox>	
-	</LinearLayout>
-   	
-	<LinearLayout
-	    android:layout_width="match_parent"
-	    android:orientation="horizontal"
-	    android:gravity="center_vertical"
-	    android:layout_height="wrap_content">
-	    <TextView
-	    	android:text="@string/puntosExtra"
-	    	android:layout_width="0dp"
-	    	android:layout_weight="1"
-	    	android:layout_height="wrap_content" />
-	    <Button
-	    	android:text="&#8722;"
-	    	android:id="@+id/bextraMenos"
-	    	android:minWidth="56dp"
-	    	android:layout_width="wrap_content"
-	    	android:layout_height="wrap_content" />
-	    <TextView
-	    	android:text="0"
-	    	android:id="@+id/puntosExtra"
-	    	android:gravity="center"
-	    	android:minWidth="40dp"
-	    	android:textSize="18sp"
-	    	android:layout_width="wrap_content"
-	    	android:layout_height="wrap_content" />
-	    <Button
-	    	android:text="+"
-	    	android:id="@+id/bextraMas"
-	    	android:minWidth="56dp"
-	    	android:layout_width="wrap_content"
-	    	android:layout_height="wrap_content" />
-	</LinearLayout>
-   	<LinearLayout
-		xmlns:android="http://schemas.android.com/apk/res/android"
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content">
- 
-		<Button 
-			android:text="Ok" 
-			android:id="@+id/botonCartas" 
-			android:layout_width="wrap_content" 
-			android:layout_height="wrap_content">
-		</Button>
- 
-	</LinearLayout>
-   	 
+            <TextView
+                style="@style/CabeceraEtiqueta"
+                android:text="@string/resumen_cartas" />
+
+            <TextView
+                android:id="@+id/tcartas"
+                style="@style/CabeceraTotal" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/bcancelar"
+            style="@style/Boton.Cabecera"
+            android:text="@string/cancelar"
+            app:strokeColor="@color/trigo"
+            app:strokeWidth="1dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonCartas"
+            style="@style/Boton.Cabecera.Principal"
+            android:layout_marginLeft="8dp"
+            android:text="@string/aceptar" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/desplazable"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <com.google.android.material.card.MaterialCardView style="@style/Tarjeta">
+
+                <LinearLayout style="@style/TarjetaContenido">
+
+                    <TextView
+                        style="@style/TarjetaTitulo"
+                        android:text="@string/titulo_mayores" />
+
+                    <CheckBox
+                        android:id="@+id/checkBoxHogar"
+                        style="@style/Casilla" />
+
+                    <CheckBox
+                        android:id="@+id/checkBoxCocina"
+                        style="@style/Casilla" />
+
+                    <CheckBox
+                        android:id="@+id/checkBoxPozo"
+                        style="@style/Casilla" />
+
+                    <CheckBox
+                        android:id="@+id/checkBoxHornoAdobe"
+                        style="@style/Casilla" />
+
+                    <CheckBox
+                        android:id="@+id/checkBoxHornoPiedra"
+                        style="@style/Casilla" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView style="@style/Tarjeta">
+
+                <LinearLayout style="@style/TarjetaContenido">
+
+                    <TextView
+                        style="@style/TarjetaTitulo"
+                        android:text="@string/titulo_talleres" />
+
+                    <CheckBox
+                        android:id="@+id/checkBoxEbanisteria"
+                        style="@style/Casilla" />
+
+                    <TextView
+                        android:id="@+id/TxtPuntosMadera"
+                        style="@style/Categoria" />
+
+                    <SeekBar
+                        android:id="@+id/seekBarMadera"
+                        style="@style/Barra"
+                        android:contentDescription="@string/madera"
+                        android:max="7" />
+
+                    <CheckBox
+                        android:id="@+id/checkBoxAlfareria"
+                        style="@style/Casilla" />
+
+                    <TextView
+                        android:id="@+id/TxtPuntosAdobe"
+                        style="@style/Categoria" />
+
+                    <SeekBar
+                        android:id="@+id/seekBarAdobe"
+                        style="@style/Barra"
+                        android:contentDescription="@string/adobe"
+                        android:max="7" />
+
+                    <CheckBox
+                        android:id="@+id/checkBoxCesteria"
+                        style="@style/Casilla" />
+
+                    <TextView
+                        android:id="@+id/TxtPuntosJunco"
+                        style="@style/Categoria" />
+
+                    <SeekBar
+                        android:id="@+id/seekBarJunco"
+                        style="@style/Barra"
+                        android:contentDescription="@string/juncos"
+                        android:max="5" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView style="@style/Tarjeta">
+
+                <LinearLayout
+                    android:id="@+id/tarjetaExtra"
+                    style="@style/TarjetaContenido">
+
+                    <TextView
+                        style="@style/TarjetaTitulo"
+                        android:text="@string/puntosExtra" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>
-</ScrollView>

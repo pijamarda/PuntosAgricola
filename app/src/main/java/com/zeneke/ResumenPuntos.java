@@ -1,143 +1,90 @@
 package com.zeneke;
 
-import androidx.appcompat.app.AppCompatActivity;
-import android.graphics.Color;
+import android.graphics.Typeface;
 import android.os.Bundle;
-import android.util.TypedValue;
-import android.view.View;
-import android.view.View.OnClickListener;
-import android.widget.Button;
-import android.widget.LinearLayout;
+import android.view.ViewGroup;
 import android.widget.TextView;
 
-public class ResumenPuntos extends AppCompatActivity {
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
+/** The points of the best scores in each category, side by side. */
+public class ResumenPuntos extends AppCompatActivity
+{
+    private static final int MAX_JUGADORES = 5;
 
-   @Override
-   public void onCreate(Bundle savedInstanceState) {
-       super.onCreate(savedInstanceState);
-       setContentView(R.layout.resumenpuntos);
-       SystemBars.apply(this);
-       int MAX_CHAR_NOMBRE = 8;
-       LinearLayout rp = (LinearLayout) findViewById(R.id.resumenpuntos);
-       PuntosAgricolaScore r = PuntosAgricola.obtenerRanking(this);
+    // In the same order as puntos()
+    private static final int[] CATEGORIAS = {
+            R.string.resumen_campos, R.string.resumen_pastos, R.string.resumen_cereales, R.string.resumen_hortalizas,
+            R.string.resumen_ovejas, R.string.resumen_jabalis, R.string.resumen_vacas, R.string.resumen_libres,
+            R.string.resumen_establos, R.string.resumen_habitaciones, R.string.resumen_personas, R.string.resumen_cartas,
+            R.string.resumen_mendigos, R.string.resumen_puntos};
 
-       // Populate up to 5 player columns
-       if (r.numScores > 0) {
-           String nombre = r.getNombre(0);
-           if (nombre.length() > MAX_CHAR_NOMBRE)
-               nombre = nombre.substring(0, MAX_CHAR_NOMBRE);
-           ((TextView)findViewById(R.id.nombre1)).setText(nombre);
-           ((TextView)findViewById(R.id.campos1)).setText(r.getCampos(0));
-           ((TextView)findViewById(R.id.pastos1)).setText(r.getPastos(0));
-           ((TextView)findViewById(R.id.cereales1)).setText(r.getCereales(0));
-           ((TextView)findViewById(R.id.hortalizas1)).setText(r.getHortalizas(0));
-           ((TextView)findViewById(R.id.ovejas1)).setText(r.getOvejas(0));
-           ((TextView)findViewById(R.id.jabalis1)).setText(r.getJabalis(0));
-           ((TextView)findViewById(R.id.vacas1)).setText(r.getVacas(0));
-           ((TextView)findViewById(R.id.libres1)).setText(r.getLibres(0));
-           ((TextView)findViewById(R.id.establos1)).setText(r.getEstablos(0));
-           ((TextView)findViewById(R.id.habitaciones1)).setText(r.getHabitaciones(0));
-           ((TextView)findViewById(R.id.personas1)).setText(r.getPersonas(0));
-           ((TextView)findViewById(R.id.cartas1)).setText(r.getCartas(0));
-           ((TextView)findViewById(R.id.mendigos1)).setText(r.getMendigos(0));
-           ((TextView)findViewById(R.id.puntos1)).setText(r.getPuntos(0));
-       }
+    @Override
+    public void onCreate(Bundle savedInstanceState)
+    {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.resumenpuntos);
+        SystemBars.apply(this);
+        findViewById(R.id.bcerrar).setOnClickListener(v -> finish());
 
-       if (r.numScores > 1) {
-           String nombre = r.getNombre(1);
-           if (nombre.length() > MAX_CHAR_NOMBRE)
-               nombre = nombre.substring(0, MAX_CHAR_NOMBRE);
-           ((TextView)findViewById(R.id.nombre2)).setText(nombre);
-           ((TextView)findViewById(R.id.campos2)).setText(r.getCampos(1));
-           ((TextView)findViewById(R.id.pastos2)).setText(r.getPastos(1));
-           ((TextView)findViewById(R.id.cereales2)).setText(r.getCereales(1));
-           ((TextView)findViewById(R.id.hortalizas2)).setText(r.getHortalizas(1));
-           ((TextView)findViewById(R.id.ovejas2)).setText(r.getOvejas(1));
-           ((TextView)findViewById(R.id.jabalis2)).setText(r.getJabalis(1));
-           ((TextView)findViewById(R.id.vacas2)).setText(r.getVacas(1));
-           ((TextView)findViewById(R.id.libres2)).setText(r.getLibres(1));
-           ((TextView)findViewById(R.id.establos2)).setText(r.getEstablos(1));
-           ((TextView)findViewById(R.id.habitaciones2)).setText(r.getHabitaciones(1));
-           ((TextView)findViewById(R.id.personas2)).setText(r.getPersonas(1));
-           ((TextView)findViewById(R.id.cartas2)).setText(r.getCartas(1));
-           ((TextView)findViewById(R.id.mendigos2)).setText(r.getMendigos(1));
-           ((TextView)findViewById(R.id.puntos2)).setText(r.getPuntos(1));
-       }
+        ViewGroup categorias = findViewById(R.id.categorias);
+        // Same height as the names of the players
+        celda(categorias, R.layout.nombre_resumen, "").getLayoutParams().width = ViewGroup.LayoutParams.WRAP_CONTENT;
+        for (int categoria : CATEGORIAS)
+        {
+            TextView celda = celda(categorias, R.layout.celda_resumen, getString(categoria));
+            // Keeps the longest name clear of the first player
+            celda.setPadding(0, celda.getPaddingTop(), Math.round(4*getResources().getDisplayMetrics().density), celda.getPaddingBottom());
+            resaltarTotal(celda, categoria);
+        }
 
-       if (r.numScores > 2) {
-           String nombre = r.getNombre(2);
-           if (nombre.length() > MAX_CHAR_NOMBRE)
-               nombre = nombre.substring(0, MAX_CHAR_NOMBRE);
-           ((TextView)findViewById(R.id.nombre3)).setText(nombre);
-           ((TextView)findViewById(R.id.campos3)).setText(r.getCampos(2));
-           ((TextView)findViewById(R.id.pastos3)).setText(r.getPastos(2));
-           ((TextView)findViewById(R.id.cereales3)).setText(r.getCereales(2));
-           ((TextView)findViewById(R.id.hortalizas3)).setText(r.getHortalizas(2));
-           ((TextView)findViewById(R.id.ovejas3)).setText(r.getOvejas(2));
-           ((TextView)findViewById(R.id.jabalis3)).setText(r.getJabalis(2));
-           ((TextView)findViewById(R.id.vacas3)).setText(r.getVacas(2));
-           ((TextView)findViewById(R.id.libres3)).setText(r.getLibres(2));
-           ((TextView)findViewById(R.id.establos3)).setText(r.getEstablos(2));
-           ((TextView)findViewById(R.id.habitaciones3)).setText(r.getHabitaciones(2));
-           ((TextView)findViewById(R.id.personas3)).setText(r.getPersonas(2));
-           ((TextView)findViewById(R.id.cartas3)).setText(r.getCartas(2));
-           ((TextView)findViewById(R.id.mendigos3)).setText(r.getMendigos(2));
-           ((TextView)findViewById(R.id.puntos3)).setText(r.getPuntos(2));
-       }
+        PuntosAgricolaScore r = PuntosAgricola.obtenerRanking(this);
+        ViewGroup jugadores = findViewById(R.id.jugadores);
+        for (int i=0;i<Math.min(r.numScores, MAX_JUGADORES);i++)
+        {
+            ViewGroup columna = (ViewGroup)getLayoutInflater().inflate(R.layout.columna_resumen, jugadores, false);
+            jugadores.addView(columna);
+            String nombre = r.getNombre(i);
+            TextView cabecera = celda(columna, R.layout.nombre_resumen, nombre);
+            // Room for a short name at any font size. Five of them fit on a 360dp screen
+            columna.setMinimumWidth(cabecera.getPaddingLeft()+cabecera.getPaddingRight()
+                    +(int)Math.ceil(cabecera.getPaint().measureText("Bruno")));
+            CharSequence[] puntos = puntos(r, i);
+            for (int c=0;c<CATEGORIAS.length;c++)
+            {
+                int valor = Integer.parseInt(puntos[c].toString());
+                TextView celda = celda(columna, R.layout.celda_resumen, Fila.numero(valor));
+                celda.setContentDescription(nombre+", "+getString(CATEGORIAS[c])+": "+Fila.numero(valor));
+                resaltarTotal(celda, CATEGORIAS[c]);
+                if (valor < 0)
+                    celda.setTextColor(ContextCompat.getColor(this, R.color.negativo));
+            }
+        }
+    }
 
-       if (r.numScores > 3) {
-           String nombre = r.getNombre(3);
-           if (nombre.length() > MAX_CHAR_NOMBRE)
-               nombre = nombre.substring(0, MAX_CHAR_NOMBRE);
-           ((TextView)findViewById(R.id.nombre4)).setText(nombre);
-           ((TextView)findViewById(R.id.campos4)).setText(r.getCampos(3));
-           ((TextView)findViewById(R.id.pastos4)).setText(r.getPastos(3));
-           ((TextView)findViewById(R.id.cereales4)).setText(r.getCereales(3));
-           ((TextView)findViewById(R.id.hortalizas4)).setText(r.getHortalizas(3));
-           ((TextView)findViewById(R.id.ovejas4)).setText(r.getOvejas(3));
-           ((TextView)findViewById(R.id.jabalis4)).setText(r.getJabalis(3));
-           ((TextView)findViewById(R.id.vacas4)).setText(r.getVacas(3));
-           ((TextView)findViewById(R.id.libres4)).setText(r.getLibres(3));
-           ((TextView)findViewById(R.id.establos4)).setText(r.getEstablos(3));
-           ((TextView)findViewById(R.id.habitaciones4)).setText(r.getHabitaciones(3));
-           ((TextView)findViewById(R.id.personas4)).setText(r.getPersonas(3));
-           ((TextView)findViewById(R.id.cartas4)).setText(r.getCartas(3));
-           ((TextView)findViewById(R.id.mendigos4)).setText(r.getMendigos(3));
-           ((TextView)findViewById(R.id.puntos4)).setText(r.getPuntos(3));
-       }
+    private TextView celda(ViewGroup columna, int layout, String texto)
+    {
+        TextView celda = (TextView)getLayoutInflater().inflate(layout, columna, false);
+        celda.setText(texto);
+        columna.addView(celda);
+        return celda;
+    }
 
-       if (r.numScores > 4) {
-           String nombre = r.getNombre(4);
-           if (nombre.length() > MAX_CHAR_NOMBRE)
-               nombre = nombre.substring(0, MAX_CHAR_NOMBRE);
-           ((TextView)findViewById(R.id.nombre5)).setText(nombre);
-           ((TextView)findViewById(R.id.campos5)).setText(r.getCampos(4));
-           ((TextView)findViewById(R.id.pastos5)).setText(r.getPastos(4));
-           ((TextView)findViewById(R.id.cereales5)).setText(r.getCereales(4));
-           ((TextView)findViewById(R.id.hortalizas5)).setText(r.getHortalizas(4));
-           ((TextView)findViewById(R.id.ovejas5)).setText(r.getOvejas(4));
-           ((TextView)findViewById(R.id.jabalis5)).setText(r.getJabalis(4));
-           ((TextView)findViewById(R.id.vacas5)).setText(r.getVacas(4));
-           ((TextView)findViewById(R.id.libres5)).setText(r.getLibres(4));
-           ((TextView)findViewById(R.id.establos5)).setText(r.getEstablos(4));
-           ((TextView)findViewById(R.id.habitaciones5)).setText(r.getHabitaciones(4));
-           ((TextView)findViewById(R.id.personas5)).setText(r.getPersonas(4));
-           ((TextView)findViewById(R.id.cartas5)).setText(r.getCartas(4));
-           ((TextView)findViewById(R.id.mendigos5)).setText(r.getMendigos(4));
-           ((TextView)findViewById(R.id.puntos5)).setText(r.getPuntos(4));
-       }
+    private void resaltarTotal(TextView celda, int categoria)
+    {
+        if (categoria != R.string.resumen_puntos)
+            return;
+        celda.setTypeface(celda.getTypeface(), Typeface.BOLD);
+        celda.setTextColor(ContextCompat.getColor(this, R.color.verde));
+    }
 
-       Button bsalir = new Button(this);
-       bsalir.setText(R.string.salir);
-       bsalir.setOnClickListener(new OnClickListener() {
-           @Override
-           public void onClick(View arg0)
-           {
-               finish();
-           }
-       });
-
-       rp.addView(bsalir);
-   }
+    private static CharSequence[] puntos(PuntosAgricolaScore r, int i)
+    {
+        return new CharSequence[]{
+                r.getCampos(i), r.getPastos(i), r.getCereales(i), r.getHortalizas(i),
+                r.getOvejas(i), r.getJabalis(i), r.getVacas(i), r.getLibres(i),
+                r.getEstablos(i), r.getHabitaciones(i), r.getPersonas(i), r.getCartas(i),
+                r.getMendigos(i), r.getPuntos(i)};
+    }
 }

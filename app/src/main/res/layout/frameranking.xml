@@ -1,12 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-  xmlns:android="http://schemas.android.com/apk/res/android"
-  android:layout_width="match_parent"
-  android:layout_height="match_parent">
 <LinearLayout
-  android:layout_width="match_parent"
-  android:layout_height="wrap_content"
-  android:id="@+id/ranking"
-  android:orientation="vertical">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout style="@style/Cabecera">
+
+        <TextView
+            style="@style/CabeceraTitulo"
+            android:text="@string/ranking" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/desplazable"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/vacio"
+                style="@style/Tarjeta">
+
+                <LinearLayout
+                    style="@style/TarjetaContenido"
+                    android:paddingBottom="12dp">
+
+                    <TextView
+                        style="@style/TarjetaTitulo"
+                        android:text="@string/ranking_vacio" />
+
+                    <TextView
+                        style="@style/Categoria"
+                        android:text="@string/ranking_vacio_ayuda" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tarjetaRanking"
+                style="@style/Tarjeta">
+
+                <LinearLayout
+                    android:id="@+id/ranking"
+                    style="@style/TarjetaContenido"
+                    android:divider="@drawable/divisor"
+                    android:paddingTop="4dp"
+                    android:showDividers="middle" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/bresumen"
+                    style="@style/Boton"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginRight="12dp"
+                    android:layout_weight="1"
+                    android:text="@string/resumen_puntos_texto" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/bcerrar"
+                    style="@style/Opcion"
+                    android:layout_height="match_parent"
+                    android:text="@string/salir" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/breset"
+                style="@style/Boton.Peligro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/borrarRanking" />
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>
-</ScrollView>

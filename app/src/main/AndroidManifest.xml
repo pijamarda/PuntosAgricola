@@ -5,12 +5,11 @@
         android:allowBackup="true"
         android:icon="@drawable/icon"
         android:label="@string/app_name"
-        android:theme="@style/Theme.AppCompat.Light">
+        android:theme="@style/Tema.Agricola">
 
         <activity
             android:name=".PuntosAgricola"
             android:label="@string/app_name"
-            android:theme="@style/Tema.Agricola"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -20,16 +19,19 @@
 
         <activity
             android:name=".PuntosCartas"
+            android:label="@string/resumen_cartas"
             android:exported="false">
         </activity>
 
         <activity
             android:name=".FrameRanking"
+            android:label="@string/ranking"
             android:exported="false">
         </activity>
 
         <activity
             android:name=".ResumenPuntos"
+            android:label="@string/resumen_puntos_texto"
             android:exported="false">
         </activity>
 

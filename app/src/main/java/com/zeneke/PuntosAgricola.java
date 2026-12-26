@@ -82,16 +82,16 @@ public class PuntosAgricola extends AppCompatActivity
 
         ViewGroup tarjetaGranja = findViewById(R.id.tarjetaGranja);
         filaLibres = new Fila(tarjetaGranja, R.layout.fila_contador, R.string.libres);
-        libres = contador(filaLibres, 0, MAX_LIBRES);
+        libres = filaLibres.contador(0, MAX_LIBRES, this::actualizarPuntos);
         establos = new FilaOpciones(tarjetaGranja, R.string.establos, new String[]{"0", "1", "2", "3", "4"}, this::actualizarPuntos);
         filaHabitaciones = new Fila(tarjetaGranja, R.layout.fila_contador, R.string.habitaciones);
-        habitaciones = contador(filaHabitaciones, MIN_HABITACIONES, MAX_HABITACIONES);
+        habitaciones = filaHabitaciones.contador(MIN_HABITACIONES, MAX_HABITACIONES, this::actualizarPuntos);
         material = new FilaOpciones(tarjetaGranja, R.string.material, getResources().getStringArray(R.array.lista_habitaciones), this::actualizarPuntos);
 
         ViewGroup tarjetaFamilia = findViewById(R.id.tarjetaFamilia);
         personas = new FilaOpciones(tarjetaFamilia, R.string.personas, new String[]{"2", "3", "4", "5"}, this::actualizarPuntos);
         filaMendigos = new Fila(tarjetaFamilia, R.layout.fila_contador, R.string.mendigos);
-        mendigos = contador(filaMendigos, 0, MAX_MENDIGOS);
+        mendigos = filaMendigos.contador(0, MAX_MENDIGOS, this::actualizarPuntos);
 
         filasOpciones = new FilaOpciones[]{campos, pastos, cereales, hortalizas, ovejas, jabalis, vacas, establos, material, personas};
         nuevaPartida();
@@ -108,13 +108,6 @@ public class PuntosAgricola extends AppCompatActivity
         });
         findViewById(R.id.bnueva).setOnClickListener(v -> confirmarNuevaPartida());
         findViewById(R.id.bcerrar).setOnClickListener(v -> finish());
-    }
-
-    private Contador contador(Fila fila, int min, int max)
-    {
-        fila.vista.findViewById(R.id.menos).setContentDescription(fila.nombre + " \u2212");
-        fila.vista.findViewById(R.id.mas).setContentDescription(fila.nombre + " +");
-        return new Contador(fila.vista, R.id.menos, R.id.numero, R.id.mas, min, max, this::actualizarPuntos);
     }
 
     @Override
@@ -250,7 +243,7 @@ public class PuntosAgricola extends AppCompatActivity
         personas.mostrarPuntos(puntosPersonas());
         filaMendigos.mostrarPuntos(puntosMendigos());
         Fila.mostrarPuntos(findViewById(R.id.puntosCartas), getString(R.string.resumen_cartas), puntosCartas());
-        ((TextView)findViewById(R.id.tpuntos)).setText(Integer.toString(puntosTotales()));
+        ((TextView)findViewById(R.id.tpuntos)).setText(Fila.numero(puntosTotales()));
     }
 
     /** The ranking, read from the file when Android restarts the app on another screen. */
@@ -330,7 +323,7 @@ public class PuntosAgricola extends AppCompatActivity
                 .setTitle(R.string.guardarPuntuacion)
                 .setMessage(R.string.nombre)
                 .setView(marco)
-                .setPositiveButton("Ok", (d, boton) -> {
+                .setPositiveButton(R.string.aceptar, (d, boton) -> {
                     ranking.addScore(input.getText().toString(), puntosDe(campos), puntosDe(pastos), puntosDe(cereales),
                             puntosDe(hortalizas), puntosDe(ovejas), puntosDe(jabalis), puntosDe(vacas), puntosLibres(),
                             puntosEstablos(), puntosHabitaciones(), puntosPersonas(), puntosCartas(), puntosMendigos(),

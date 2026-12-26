@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Farm theme. Only the main screen uses it for now -->
+    <!-- Farm theme -->
     <style name="Tema.Agricola" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">@color/verde</item>
         <item name="colorPrimaryVariant">@color/verde</item>
@@ -85,11 +85,92 @@
     </style>
 
     <style name="Boton.Cabecera">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:paddingLeft">8dp</item>
         <item name="android:paddingRight">8dp</item>
     </style>
 
+    <style name="Boton.Cabecera.Principal">
+        <item name="android:textColor">@color/tinta</item>
+        <item name="backgroundTint">@color/trigo</item>
+    </style>
+
+    <!-- Deletes something for good -->
+    <style name="Boton.Peligro">
+        <item name="backgroundTint">@color/negativo</item>
+    </style>
+
     <style name="Boton.Marron">
         <item name="backgroundTint">@color/marron</item>
+    </style>
+
+    <!-- Green bar at the top of every screen -->
+    <style name="Cabecera">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@color/verde</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingRight">12dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+    <style name="CabeceraEtiqueta">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/trigo</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="CabeceraTotal">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@color/tarjeta</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="CabeceraTitulo">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/tarjeta</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:accessibilityHeading" tools:targetApi="28">true</item>
+    </style>
+
+    <style name="Casilla" parent="Widget.MaterialComponents.CompoundButton.CheckBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/tinta</item>
+        <item name="buttonTint">@color/verde</item>
+    </style>
+
+    <style name="Barra" parent="Widget.AppCompat.SeekBar">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <!-- Table of the points summary: one column for the names, one for each player -->
+    <style name="ColumnaResumen">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:divider">@drawable/divisor</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+
+    <style name="CeldaResumen" parent="Categoria">
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
     </style>
 </resources>

@@ -32,7 +32,7 @@ final class Contador {
 
 	void poner(int nuevo) {
 		valor = Math.max(min, Math.min(max, nuevo));
-		texto.setText(Integer.toString(valor));
+		texto.setText(Fila.numero(valor));
 		menos.setEnabled(valor > min);
 		mas.setEnabled(valor < max);
 		alCambiar.run();

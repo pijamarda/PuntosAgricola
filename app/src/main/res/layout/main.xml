@@ -6,16 +6,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/verde"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingLeft="16dp"
-        android:paddingTop="4dp"
-        android:paddingRight="12dp"
-        android:paddingBottom="8dp">
+    <LinearLayout style="@style/Cabecera">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -24,41 +15,27 @@
             android:orientation="vertical">
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/resumen_puntos"
-                android:textColor="@color/trigo"
-                android:textSize="14sp" />
+                style="@style/CabeceraEtiqueta"
+                android:text="@string/resumen_puntos" />
 
             <TextView
                 android:id="@+id/tpuntos"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:includeFontPadding="false"
-                android:textColor="@color/tarjeta"
-                android:textSize="32sp"
-                android:textStyle="bold" />
+                style="@style/CabeceraTotal" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/branking"
             style="@style/Boton.Cabecera"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
             android:text="@string/ranking"
             app:strokeColor="@color/trigo"
             app:strokeWidth="1dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/bguardar"
-            style="@style/Boton.Cabecera"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            style="@style/Boton.Cabecera.Principal"
             android:layout_marginLeft="8dp"
             android:contentDescription="@string/guardarPuntuacion"
-            android:text="@string/guardar"
-            android:textColor="@color/tinta"
-            app:backgroundTint="@color/trigo" />
+            android:text="@string/guardar" />
     </LinearLayout>
 
     <ScrollView
